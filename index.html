@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Abdul Shukur — Developer</title>
+<meta name="description" content="BCA graduate from Hyderabad. Full-stack developer skilled in Python, Django, HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0d0d0d;
+  --paper:#faf9f6;
+  --sand:#f2ede4;
+  --brown:#231008;        /* rich dark brown sections */
+  --brown-mid:#5c2e0e;    /* medium brown accents */
+  --rust:#b84c2f;
+  --rust2:#9a3e25;
+  --muted:#888;
+  --muted-light:rgba(250,249,246,.55);
+  --border:#e0ddd6;
+  --border-dark:rgba(255,255,255,.1);
+  --white:#ffffff;
+  --font-head:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+::selection{background:var(--rust);color:#fff}
+
+/* ── CURSOR ── */
+#cur{width:7px;height:7px;background:var(--rust);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .06s}
+#cur2{width:30px;height:30px;border:1.5px solid rgba(184,76,47,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease}
+body:has(a:hover) #cur2,body:has(button:hover) #cur2{width:46px;height:46px;border-color:var(--rust)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5rem;background:rgba(250,249,246,.9);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--border)}
+.nav-logo{font-family:var(--font-head);font-size:1.35rem;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.nav-logo span{color:var(--rust)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;cursor:none}
+.nav-links a:hover{color:var(--ink)}
+.nav-social{display:flex;gap:12px;align-items:center}
+.nav-social a{color:var(--muted);transition:color .2s;cursor:none;display:flex;align-items:center}
+.nav-social a:hover{color:var(--rust)}
+.nav-social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── HERO ── */
+#home{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 5rem;gap:4rem;padding-top:2rem;background:var(--paper)}
+.hero-left{padding-right:2rem}
+.hero-tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:1.5rem;opacity:0;animation:up .8s .2s forwards}
+.hero-name{font-family:var(--font-head);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:300;line-height:1.05;color:var(--ink);opacity:0;animation:up .9s .35s forwards}
+.hero-name strong{font-weight:700;display:block}
+.hero-desc{font-size:.95rem;color:var(--muted);line-height:1.8;margin:1.75rem 0 2.5rem;font-weight:300;max-width:440px;opacity:0;animation:up .9s .5s forwards}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:up .9s .65s forwards}
+.btn-fill{background:var(--ink);color:#fff;padding:.82rem 1.8rem;font-family:var(--font-body);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:none;text-decoration:none;transition:background .25s,transform .2s;display:inline-block}
+.btn-fill:hover{background:var(--ink);color:var(--rust);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);padding:.82rem 1.8rem;font-family:var(--font-body);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--border);cursor:none;text-decoration:none;transition:border-color .25s,transform .2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-right{position:relative;opacity:0;animation:fadeIn .9s .8s forwards}
+.hero-img-wrap{position:relative;width:100%;aspect-ratio:.78;display:flex;justify-content:flex-end;align-items:center}
+.hero-img{width:60%;height:60%;object-fit:cover;object-position:center top;filter:grayscale(10%)}
+.hero-badge{position:absolute;bottom:-1.5rem;left:-1.5rem;background:var(--rust);color:#fff;padding:1.2rem 1.4rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+.hero-badge strong{display:block;font-family:var(--font-head);font-size:1.9rem;font-weight:700;line-height:1;letter-spacing:0;text-transform:none}
+.hero-social{display:flex;gap:14px;margin-top:1.5rem;opacity:0;animation:up .9s .8s forwards}
+.hero-social a{display:flex;align-items:center;gap:7px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;cursor:none}
+.hero-social a:hover{color:var(--rust)}
+.hero-social svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:up 1s 1.2s forwards}
+.scroll-hint span{font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--rust),transparent);animation:scrl 1.6s ease infinite}
+@keyframes scrl{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.5)}}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;background:var(--ink);padding:.95rem 0;border-top:3px solid var(--rust)}
+.marquee-track{display:flex;gap:4rem;animation:marquee 18s linear infinite;width:max-content}
+.marquee-item{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+.marquee-dot{width:4px;height:4px;background:var(--rust);border-radius:50%;flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTIONS COMMON ── */
+section{padding:7rem 5rem}
+.sec-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);display:block;margin-bottom:.75rem}
+.sec-title{font-family:var(--font-head);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:400;line-height:1.1;margin-bottom:1.5rem}
+.sec-title em{font-style:italic;color:var(--rust)}
+.sec-line{width:40px;height:2px;background:var(--rust);margin-bottom:3.5rem}
+
+/* ── ABOUT — SAND ── */
+#about{background:var(--sand)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;max-width:1100px;margin:0 auto}
+.about-text p{font-size:.9rem;color:#555;line-height:1.9;margin-bottom:1.25rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem 0}
+.stat{border-left:2px solid var(--rust);padding-left:1.2rem}
+.stat-n{font-family:var(--font-head);font-size:2.5rem;font-weight:700;color:var(--ink);display:block;line-height:1}
+.stat-l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.exp-item{padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.exp-item:first-child{padding-top:0}
+.exp-co{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:.3rem}
+.exp-role{font-size:.98rem;font-weight:500;color:var(--ink);margin-bottom:.4rem}
+.exp-dur{font-size:.76rem;color:var(--muted);margin-bottom:.75rem}
+.exp-pts{list-style:none}
+.exp-pts li{font-size:.84rem;color:#666;line-height:1.75;padding-left:1rem;position:relative}
+.exp-pts li::before{content:'—';position:absolute;left:0;color:var(--rust);font-size:.75rem}
+
+/* ── SKILLS — WHITE ── */
+#skills{background:var(--white)}
+.skills-header{display:grid;grid-template-columns:1fr 2fr;gap:4rem;margin-bottom:3.5rem;align-items:end}
+.skills-intro{font-size:.9rem;color:var(--muted);line-height:1.85}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
+.sk-card{padding:1.8rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--rust);transition:width .35s ease}
+.sk-card:hover::before{width:100%}
+.sk-card:hover{background:var(--sand)}
+.sk-n{font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);margin-bottom:.7rem;display:block}
+.sk-name{font-size:.93rem;font-weight:500;color:var(--ink);margin-bottom:.55rem}
+.sk-desc{font-size:.79rem;color:var(--muted);line-height:1.65;margin-bottom:.9rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.sk-tag{font-size:.68rem;letter-spacing:.06em;background:var(--sand);color:var(--ink);padding:.25rem .6rem}
+
+/* ── SKILL BARS — DARK BROWN ── */
+#skillbars{background:var(--brown);padding:5rem}
+.bars-wrap{max-width:740px;margin:0 auto}
+#skillbars .sec-label{color:var(--rust)}
+#skillbars .sec-title{color:var(--paper)}
+#skillbars .sec-line{background:var(--rust)}
+.bar-row{margin-bottom:1.6rem}
+.bar-hd{display:flex;justify-content:space-between;margin-bottom:.55rem}
+.bar-nm{font-size:.82rem;font-weight:500;color:rgba(250,249,246,.85);letter-spacing:.04em}
+.bar-pct{font-size:.78rem;color:var(--rust);font-weight:600}
+.bar-bg{background:rgba(255,255,255,.08);border-radius:0;height:4px;overflow:hidden}
+.bar-fg{height:100%;background:linear-gradient(90deg,var(--rust2),var(--rust));width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);border-radius:0}
+
+/* ── PROJECTS — DARK INK ── */
+#projects{background:var(--ink)}
+#projects .sec-label{color:var(--rust)}
+#projects .sec-title{color:var(--paper)}
+#projects .sec-line{background:var(--rust)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.08)}
+.proj-card{padding:2rem;border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.proj-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:var(--rust);transition:width .35s ease}
+.proj-card:hover::before{width:100%}
+.proj-card:hover{background:rgba(255,255,255,.03)}
+.proj-featured{border:1px solid rgba(184,76,47,.4) !important;background:rgba(184,76,47,.05) !important;grid-column:span 3}
+.proj-featured-inner{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.proj-n{font-family:var(--font-head);font-size:3rem;font-weight:300;color:rgba(255,255,255,.12);line-height:1;margin-bottom:.5rem}
+.proj-lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:.6rem;display:block}
+.proj-name{font-family:var(--font-head);font-size:1.25rem;font-weight:600;color:var(--paper);margin-bottom:.75rem;line-height:1.25}
+.proj-desc{font-size:.83rem;color:rgba(250,249,246,.55);line-height:1.75;margin-bottom:1.2rem;flex:1}
+.proj-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.proj-tech{font-size:.67rem;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,.12);color:rgba(250,249,246,.6);padding:.25rem .6rem}
+.proj-link{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);text-decoration:none;transition:gap .2s;cursor:none;margin-top:auto}
+.proj-link:hover{gap:.8rem}
+.live-badge{background:var(--rust);color:#fff;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;margin-left:.5rem}
+
+/* ── REVIEWS — SAND ── */
+#reviews{background:var(--sand)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.rev-card{background:var(--white);padding:2rem;border:1px solid var(--border);transition:transform .3s,box-shadow .3s}
+.rev-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.rev-quote{font-family:var(--font-head);font-size:3.5rem;color:var(--rust);line-height:.8;margin-bottom:1rem;opacity:.5}
+.rev-text{font-size:.84rem;color:#666;line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.rev-auth{display:flex;align-items:center;gap:.9rem}
+.rev-av{width:36px;height:36px;background:var(--ink);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;flex-shrink:0}
+.rev-name{font-size:.84rem;font-weight:500;color:var(--ink)}
+.rev-co{font-size:.74rem;color:var(--muted)}
+
+/* ── CONTACT — BROWN ── */
+#contact{background:var(--brown);padding:7rem 5rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;max-width:1100px;margin:0 auto;align-items:start}
+.contact-info .sec-title{color:var(--paper)}
+.contact-info .sec-label{color:var(--rust)}
+.contact-info p{font-size:.88rem;color:var(--muted-light);line-height:1.85;margin-bottom:2.5rem}
+.c-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+.c-icon{width:36px;height:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-icon svg{width:15px;height:15px;stroke:var(--rust);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,249,246,.35);margin-bottom:.25rem}
+.c-val{font-size:.88rem;color:var(--muted-light)}
+.c-val a{color:var(--muted-light);text-decoration:none;transition:color .2s;cursor:none}
+.c-val a:hover{color:var(--rust)}
+.contact-form{background:rgba(250,249,246,.04);border:1px solid rgba(250,249,246,.08);padding:2.5rem}
+.f-grp{margin-bottom:1.25rem}
+.f-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,249,246,.4);display:block;margin-bottom:.5rem}
+.f-inp,.f-ta{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--paper);font-family:var(--font-body);font-size:.88rem;padding:.8rem 1rem;outline:none;transition:border-color .2s}
+.f-inp:focus,.f-ta:focus{border-color:var(--rust)}
+.f-ta{resize:vertical;min-height:110px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.submit-btn{width:100%;background:var(--rust);color:#fff;border:none;padding:1rem;font-family:var(--font-body);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;cursor:none;transition:background .25s}
+.submit-btn:hover{background:var(--rust2)}
+.form-msg{font-size:.82rem;margin-top:.75rem;padding:.75rem 1rem;display:none}
+.form-msg.success{background:rgba(26,122,68,.15);color:#4caf84;border:1px solid rgba(26,122,68,.3)}
+.form-msg.error{background:rgba(184,76,47,.1);color:var(--rust);border:1px solid rgba(184,76,47,.3)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:2rem 5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.06)}
+.foot-copy{font-size:.74rem;color:rgba(255,255,255,.3);letter-spacing:.04em}
+.foot-links{display:flex;gap:2rem}
+.foot-links a{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;cursor:none}
+.foot-links a:hover{color:var(--rust)}
+.foot-social{display:flex;gap:14px;align-items:center}
+.foot-social a{color:rgba(255,255,255,.3);transition:color .2s;cursor:none;display:flex}
+.foot-social a:hover{color:var(--rust)}
+.foot-social svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.v{opacity:1;transform:translateY(0)}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav,section,footer{padding-left:2.5rem;padding-right:2.5rem}
+  #home,#contact{padding-left:2.5rem;padding-right:2.5rem}
+  #skillbars{padding-left:2.5rem;padding-right:2.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .skills-header{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .proj-featured{grid-column:span 2}
+  .proj-featured-inner{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  #home{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;text-align:center}
+  .hero-btns,.hero-social{justify-content:center}
+  .hero-right{display:none}
+  section,footer{padding:4rem 1.5rem}
+  #skillbars{padding:4rem 1.5rem}
+  .skills-grid,.projects-grid{grid-template-columns:1fr}
+  .proj-featured,.proj-featured-inner{grid-column:span 1;grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+<link rel="icon" href="m3.png">
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">M<span>.</span>A.Shukur</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-social">
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/mohammed-abdul-shukur" target="_blank" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <!-- GitHub -->
+    <a href="https://github.com/mohammedabdulshukur76-del" target="_blank" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a href="/Mas_Resume.pdf" download class="btn-fill" style="font-size:.68rem;padding:.55rem 1.1rem;cursor:none;">Resume ↓</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Available from July 2026 · Hyderabad</p>
+    <h1 class="hero-name">Mohammed<br><strong>Abdul Shukur</strong></h1>
+    <p class="hero-desc">I build clean, functional web applications using Python & Django. One internship. Real projects. Passionate about tech that actually helps people.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-fill">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://www.linkedin.com/in/mohammed-abdul-shukur" target="_blank" style="cursor:none">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/mohammedabdulshukur76-del" target="_blank" style="cursor:none">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="profile-pic.jpeg" alt="Mohammed Abdul Shukur" class="hero-img">
+      <div class="hero-badge">
+        <strong>BCA</strong>
+        Graduating<br>July 2026
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Django</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>HTML · CSS · JavaScript</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>MySQL · SQLite</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bootstrap</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Git · GitHub</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>IBM Certified</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Django</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>HTML · CSS · JavaScript</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>MySQL · SQLite</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Bootstrap</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Git · GitHub</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>IBM Certified</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <span class="sec-label">About Me</span>
+      <h2 class="sec-title">Building things<br>that <em>matter</em></h2>
+      <div class="sec-line"></div>
+      <p>I'm a final-year BCA student from Hyderabad with a genuine passion for building web applications that solve real problems. My journey started with Python, and I've grown through hands-on internships and self-driven projects.</p>
+      <p>Currently building <strong>YourSay</strong> — a public fund transparency platform where citizens can track where public money goes, raise issues, and vote on community priorities. It's the kind of project that comes from real anger at broken systems.</p>
+      <p>Multilingual: Urdu (native), Hindi, English (C1), German (A1 — still learning).</p>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-n">1</span><span class="stat-l">Internship</span></div>
+        <div class="stat"><span class="stat-n">6+</span><span class="stat-l">Projects Built</span></div>
+        <div class="stat"><span class="stat-n">3+</span><span class="stat-l">Years Learning</span></div>
+        <div class="stat"><span class="stat-n">4</span><span class="stat-l">Languages</span></div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <div class="exp-item">
+        <div class="exp-co">Laktotech Labs Pvt Ltd</div>
+        <div class="exp-role">Full-Stack Development Intern</div>
+        <div class="exp-dur">Hyderabad · 3 Months</div>
+        <ul class="exp-pts">
+          <li>Built and maintained web features using Python and Django</li>
+          <li>Implemented CRUD operations and database schemas with MySQL/SQLite</li>
+          <li>Created responsive frontend pages using HTML, CSS and Bootstrap</li>
+          <li>Collaborated with the team, debugged, and documented work</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-co">MHJCGC Software Solutions</div>
+        <div class="exp-role">Full-Stack Web Development Trainee</div>
+        <div class="exp-dur">Hyderabad · 3 Months</div>
+        <ul class="exp-pts">
+          <li>Completed hands-on training in HTML, CSS, JavaScript, Python and Django</li>
+          <li>Developed projects demonstrating responsive design and backend logic</li>
+          <li>Gained practical experience in versioning, debugging, and teamwork</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-co">IBM SkillsBuild</div>
+        <div class="exp-role">Data Analytics: Turning Data into Decisions using Python</div>
+        <div class="exp-dur">Certification</div>
+        <ul class="exp-pts">
+          <li>Certified in data analytics, Python-based analysis, and structured reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <div>
+      <span class="sec-label">Capabilities</span>
+      <h2 class="sec-title">What I <em>bring</em><br>to the table</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="skills-intro">A practical skillset built through an internship, real projects, and continuous learning — not just tutorials. Currently re-learning full-stack from scratch with a stronger foundation.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="sk-card"><span class="sk-n">01</span><div class="sk-name">Python Development</div><p class="sk-desc">Writing clean, functional Python — from algorithms and games to backend systems and data scripts.</p><div class="sk-tags"><span class="sk-tag">OOP</span><span class="sk-tag">Algorithms</span><span class="sk-tag">CLI Apps</span></div></div>
+    <div class="sk-card"><span class="sk-n">02</span><div class="sk-name">Django Backend</div><p class="sk-desc">Building full web applications with Django — routing, ORM, authentication, forms, and CRUD operations.</p><div class="sk-tags"><span class="sk-tag">MVC</span><span class="sk-tag">Django ORM</span><span class="sk-tag">Auth</span></div></div>
+    <div class="sk-card"><span class="sk-n">03</span><div class="sk-name">Frontend Development</div><p class="sk-desc">Building responsive, clean web interfaces with HTML5, CSS3, JavaScript, and Bootstrap. Mobile-first and cross-browser.</p><div class="sk-tags"><span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span><span class="sk-tag">JavaScript</span></div></div>
+    <div class="sk-card"><span class="sk-n">04</span><div class="sk-name">Database Management</div><p class="sk-desc">Designing and managing relational databases. Writing efficient queries and structuring data for web apps.</p><div class="sk-tags"><span class="sk-tag">MySQL</span><span class="sk-tag">SQLite</span><span class="sk-tag">CRUD</span></div></div>
+    <div class="sk-card"><span class="sk-n">05</span><div class="sk-name">UI/UX & Design</div><p class="sk-desc">Visual hierarchy, responsive layouts, clean user interfaces. Focused on making things actually pleasant to use.</p><div class="sk-tags"><span class="sk-tag">Wireframing</span><span class="sk-tag">UX Thinking</span><span class="sk-tag">Layouts</span></div></div>
+    <div class="sk-card"><span class="sk-n">06</span><div class="sk-name">Data Analytics</div><p class="sk-desc">IBM SkillsBuild certified. Working with datasets, identifying trends, and presenting structured findings using Python.</p><div class="sk-tags"><span class="sk-tag">IBM Certified</span><span class="sk-tag">Data Analysis</span><span class="sk-tag">Python</span></div></div>
+  </div>
+</section>
+
+<!-- SKILL BARS -->
+<div id="skillbars">
+  <div class="bars-wrap">
+    <div class="reveal" style="margin-bottom:3rem">
+      <span class="sec-label">Proficiency</span>
+      <h2 class="sec-title" style="font-size:2rem">Honest <em>skill levels</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="bar-row reveal"><div class="bar-hd"><span class="bar-nm">HTML / CSS / JavaScript</span><span class="bar-pct">100%</span></div><div class="bar-bg"><div class="bar-fg" data-w="100"></div></div></div>
+    <div class="bar-row reveal"><div class="bar-hd"><span class="bar-nm">Python</span><span class="bar-pct">85%</span></div><div class="bar-bg"><div class="bar-fg" data-w="85"></div></div></div>
+    <div class="bar-row reveal"><div class="bar-hd"><span class="bar-nm">Django</span><span class="bar-pct">80%</span></div><div class="bar-bg"><div class="bar-fg" data-w="80"></div></div></div>
+    <div class="bar-row reveal"><div class="bar-hd"><span class="bar-nm">MySQL & SQLite</span><span class="bar-pct">72%</span></div><div class="bar-bg"><div class="bar-fg" data-w="72"></div></div></div>
+    <div class="bar-row reveal"><div class="bar-hd"><span class="bar-nm">Git & GitHub</span><span class="bar-pct">68%</span></div><div class="bar-bg"><div class="bar-fg" data-w="68"></div></div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal" style="max-width:1100px;margin:0 auto 3.5rem">
+    <span class="sec-label">Portfolio</span>
+    <h2 class="sec-title">Projects I've <em>built</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid reveal">
+
+    <!-- FEATURED: YourSay -->
+    <div class="proj-card proj-featured">
+      <div class="proj-featured-inner">
+        <div>
+          <div class="proj-n">01</div>
+          <span class="proj-lbl">Full-Stack · Featured <span class="live-badge">Live ↗</span></span>
+          <div class="proj-name">YourSay — Public Fund Transparency Platform</div>
+          <div class="proj-stack">
+            <span class="proj-tech">HTML5</span><span class="proj-tech">CSS3</span>
+            <span class="proj-tech">JavaScript</span><span class="proj-tech">localStorage</span>
+            <span class="proj-tech">Chart.js</span>
+          </div>
+          <a href="https://mohammedabdulshukur76-del.github.io/YourSay/" target="_blank" class="proj-link" style="cursor:none">
+            View Live Project →
+          </a>
+        </div>
+        <div>
+          <p class="proj-desc">A 7-page public fund transparency platform where citizens can track every rupee of public money — who sent it, where it was spent, and what changed. Features a community issues board with public voting, a student help board where financially struggling students can post and receive support, an innovation showcase with a collaboration wall, interactive Chart.js reports, live search and CSV export, and a public reviews system. Built with a clean white/black design system, fully responsive across all devices.</p>
+          <p class="proj-desc" style="margin-top:.75rem">The idea came from genuine frustration — governments spending public money with zero transparency. YourSay is what accountability should look like.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card"><div class="proj-n">02</div><span class="proj-lbl">Python</span><div class="proj-name">KBC Quiz Game</div><p class="proj-desc">A fully functional multiple-choice quiz inspired by Kaun Banega Crorepati. Score tracking, lifelines, and a clean terminal interface.</p><div class="proj-stack"><span class="proj-tech">Python</span><span class="proj-tech">Logic</span><span class="proj-tech">CLI</span></div></div>
+
+    <div class="proj-card"><div class="proj-n">03</div><span class="proj-lbl">Python</span><div class="proj-name">Calculator App</div><p class="proj-desc">A clean Python calculator handling all arithmetic operations with proper error handling and input validation.</p><div class="proj-stack"><span class="proj-tech">Python</span><span class="proj-tech">Functions</span></div></div>
+
+    <div class="proj-card"><div class="proj-n">04</div><span class="proj-lbl">Python · Algorithm</span><div class="proj-name">String Encoding / Decoding</div><p class="proj-desc">A custom encryption algorithm that encodes and decodes strings using unique logic. Demonstrates string manipulation and algorithmic thinking.</p><div class="proj-stack"><span class="proj-tech">Python</span><span class="proj-tech">Algorithm</span><span class="proj-tech">Strings</span></div></div>
+
+    <div class="proj-card"><div class="proj-n">05</div><span class="proj-lbl">Frontend</span><div class="proj-name">Responsive Web Pages</div><p class="proj-desc">A collection of responsive web pages built with HTML5, CSS3, and Bootstrap — focused on layout, grid systems, and mobile-first design.</p><div class="proj-stack"><span class="proj-tech">HTML5</span><span class="proj-tech">CSS3</span><span class="proj-tech">Bootstrap</span></div></div>
+
+    <div class="proj-card"><div class="proj-n">06</div><span class="proj-lbl">Internship Work</span><div class="proj-name">Internship Projects</div><p class="proj-desc">Contributed to backend web development tasks at Laktotech Labs — CRUD operations, database schemas, and responsive frontend pages.</p><div class="proj-stack"><span class="proj-tech">Django</span><span class="proj-tech">MySQL</span><span class="proj-tech">Python</span></div></div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal" style="max-width:1100px;margin:0 auto 3.5rem">
+    <span class="sec-label">Testimonials</span>
+    <h2 class="sec-title">What people <em>say</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="rev-card"><div class="rev-quote">"</div><p class="rev-text">Mohammed was a dedicated and reliable intern. He quickly adapted to our development environment and contributed meaningfully to backend tasks using Python and Django. His code was clean, he asked the right questions, and he never missed a deadline.</p><div class="rev-auth"><div class="rev-av">L</div><div><div class="rev-name">Team Lead</div><div class="rev-co">Laktotech Labs Pvt Ltd</div></div></div></div>
+    <div class="rev-card"><div class="rev-quote">"</div><p class="rev-text">During his trainee period, Mohammed demonstrated a solid understanding of web application development. What stood out was his willingness to learn beyond what was assigned. He was professional, punctual, and a positive presence in the team.</p><div class="rev-auth"><div class="rev-av">M</div><div><div class="rev-name">Project Mentor</div><div class="rev-co">MHJCGC Software Solutions</div></div></div></div>
+    <div class="rev-card"><div class="rev-quote">"</div><p class="rev-text">Mohammed is one of those students who goes beyond the classroom. He applied what he learned practically through internships and real projects. His technical knowledge in Python, Django, and web development is commendable for a final-year student.</p><div class="rev-auth"><div class="rev-av">O</div><div><div class="rev-name">Faculty</div><div class="rev-co">Omega School of Business</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <span class="sec-label">Contact</span>
+      <h2 class="sec-title">Let's work <em>together</em></h2>
+      <div class="sec-line"></div>
+      <p>I'm actively looking for full-time software developer roles starting July 2026. If you think I'd be a good fit, I'd love to hear from you. I respond within 24 hours.</p>
+      <div class="c-item">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="c-lbl">Email</div><div class="c-val"><a href="mailto:mohammedabdulshukur76@gmail.com">mohammedabdulshukur76@gmail.com</a></div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.95a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="c-lbl">Phone</div><div class="c-val">+91 9121044576</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><div class="c-lbl">LinkedIn</div><div class="c-val"><a href="https://www.linkedin.com/in/mohammed-abdul-shukur" target="_blank">linkedin.com/in/mohammed-abdul-shukur</a></div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+        <div><div class="c-lbl">GitHub</div><div class="c-val"><a href="https://github.com/mohammedabdulshukur76-del" target="_blank">github.com/mohammedabdulshukur76-del</a></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="f-row">
+            <div class="f-grp"><label class="f-lbl">Your Name</label><input class="f-inp" type="text" name="from_name" placeholder="John Doe" required></div>
+            <div class="f-grp"><label class="f-lbl">Your Email</label><input class="f-inp" type="email" name="from_email" placeholder="john@example.com" required></div>
+          </div>
+          <div class="f-grp"><label class="f-lbl">Subject</label><input class="f-inp" type="text" name="subject" placeholder="Job Opportunity / Collaboration" required></div>
+          <div class="f-grp"><label class="f-lbl">Message</label><textarea class="f-ta" name="message" placeholder="Tell me about the opportunity..." required></textarea></div>
+          <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-copy">© 2026 Mohammed Abdul Shukur. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="foot-social">
+    <a href="https://www.linkedin.com/in/mohammed-abdul-shukur" target="_blank" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    <a href="https://github.com/mohammedabdulshukur76-del" target="_blank" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animCur(){fx+=(mx-fx)*.12;fy+=(my-fy)*.12;cur2.style.left=fx+'px';cur2.style.top=fy+'px';requestAnimationFrame(animCur)}
+animCur();
+
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>20)});
+
+// Reveal on scroll
+const revealIO=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('v'),i*80)}})
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealIO.observe(el));
+
+// Skill bars
+const barIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';barIO.unobserve(e.target)}})
+},{threshold:.5});
+document.querySelectorAll('.bar-fg').forEach(b=>barIO.observe(b));
+
+// EmailJS
+emailjs.init('YOUR_PUBLIC_KEY');
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  const msg=document.getElementById('formMsg');
+  btn.disabled=true;btn.textContent='Sending...';
+  msg.className='form-msg';msg.style.display='none';
+  try{
+    await emailjs.sendForm('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',this);
+    msg.textContent='Message sent! I will get back to you within 24 hours.';
+    msg.className='form-msg success';msg.style.display='block';
+    this.reset();
+  }catch(err){
+    msg.textContent='Please email me directly: mohammedabdulshukur76@gmail.com';
+    msg.className='form-msg error';msg.style.display='block';
+  }
+  btn.disabled=false;btn.textContent='Send Message';
+});
+</script>
+</body>
+</html>
